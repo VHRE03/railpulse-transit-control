@@ -49,10 +49,16 @@
              Producers, @KafkaListener, @RetryableTopic, error handlers and
              KafkaStreams topologies are implemented incrementally. Look for
              // TODO [Kafka Inc X.Y] markers across the codebase.
+
+             IMPORTANT (Spring Boot 4): Kafka auto-configuration (KafkaAdmin,
+             KafkaTemplate, spring.kafka.* properties, NewTopic bean
+             registration) lives in its own module. The starter below pulls
+             both spring-kafka and spring-boot-kafka. With bare spring-kafka
+             alone, NewTopic beans are never applied to the broker.
              ================================================================ -->
         <dependency>
-            <groupId>org.springframework.kafka</groupId>
-            <artifactId>spring-kafka</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-kafka</artifactId>
         </dependency>
         <dependency>
             <groupId>org.apache.kafka</groupId>

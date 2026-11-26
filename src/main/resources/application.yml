@@ -28,6 +28,11 @@ spring:
     console:
       enabled: true
       path: /h2-console
+  kafka:
+    bootstrap-servers: localhost:9092
+    admin:
+      auto-create: true
+      fail-fast: true
 
 server:
   port: 8081
